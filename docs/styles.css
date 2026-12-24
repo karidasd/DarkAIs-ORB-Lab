@@ -208,6 +208,7 @@ body.light .guard-item { background: #f8fafc; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .sim-layout { display: grid; grid-template-columns: 310px 1fr; gap: 16px; align-items: start; }
+.sim-layout > * { min-width: 0; }
 
 /* Controls */
 .ctrl { margin-bottom: 13px; }

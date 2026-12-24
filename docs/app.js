@@ -381,15 +381,19 @@ inOR     = not na(time(timeframe.period, "${sessStr}:12345", "America/New_York")
 inTrade  = not na(time(timeframe.period, "${trStr}:12345", "America/New_York"))
 newDay   = ta.change(time("D")) != 0
 
-var float orHigh = na, var float orLow = na
-var int dayTrades = 0, var float dayStartEq = strategy.equity
+var float orHigh = na
+var float orLow = na
+var int dayTrades = 0
+var float dayStartEq = strategy.equity
 if newDay
     dayTrades := 0
     dayStartEq := strategy.equity
 if inOR and not inOR[1]
-    orHigh := high, orLow := low
+    orHigh := high
+    orLow := low
 else if inOR
-    orHigh := math.max(orHigh, high), orLow := math.min(orLow, low)
+    orHigh := math.max(orHigh, high)
+    orLow := math.min(orLow, low)
 
 riskCash = strategy.equity * (riskPct / 100.0)
 killHit  = (dayStartEq - strategy.equity) >= (riskCash * maxDailyLossR)
@@ -442,8 +446,13 @@ function renderCode() {
   document.getElementById('code-view').textContent = buildCode();
 }
 
-function copyCode() {
+function copyCode(btn) {
   navigator.clipboard?.writeText(buildCode());
+  if (btn) {
+    const orig = btn.textContent;
+    btn.textContent = '✓ Copied!';
+    setTimeout(() => { btn.textContent = orig; }, 1500);
+  }
 }
 
 function downloadCode() {
