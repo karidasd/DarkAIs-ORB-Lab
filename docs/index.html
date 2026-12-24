@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>DarkAIs-ORB-Lab — Open-Source ORB Bot &amp; Prop Firm Monte Carlo Simulator</title>
+<meta name="description" content="Open-source Opening Range Breakout (ORB) simulator, 1,000-path Prop Firm Monte Carlo stress-tester, 1 vs. 25 strategy diversification lab, and free Pine Script v5 / Python / NinjaScript code."/>
+<meta property="og:title" content="DarkAIs-ORB-Lab — Open-Source ORB Bot &amp; Prop Firm Simulator"/>
+<meta property="og:description" content="Why manual day trading fails — transparent rule-based ORB simulator, Prop Firm Monte Carlo &amp; free non-repainting Pine v5 / Python / NinjaScript code."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://karidasd.github.io/DarkAIs-ORB-Lab/"/>
+<meta property="og:image" content="https://karidasd.github.io/DarkAIs-ORB-Lab/orb-hero.jpg"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:image" content="https://karidasd.github.io/DarkAIs-ORB-Lab/orb-hero.jpg"/>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2310b981'/%3E%3Cstop offset='1' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' fill='%23022c22' font-family='system-ui,sans-serif' font-weight='900' font-size='26'%3EORB%3C/text%3E%3C/svg%3E"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="styles.css"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#" onclick="switchView('orb');return false;">
+      <div class="brand-mark">OR</div>
+      DarkAIs-<span>ORB-Lab</span>
+    </a>
+    <div class="nav-tabs" role="tablist">
+      <button class="nav-tab active" data-view="orb" onclick="switchView('orb')">
+        <span data-lang="en">1. ORB Simulator</span><span data-lang="el">1. ORB Simulator</span>
+      </button>
+      <button class="nav-tab" data-view="prop" onclick="switchView('prop')">
+        <span data-lang="en">2. Prop Firm Monte Carlo</span><span data-lang="el">2. Prop Firm Monte Carlo</span>
+      </button>
+      <button class="nav-tab" data-view="mixer" onclick="switchView('mixer')">
+        <span data-lang="en">3. 1 vs. 25 Strategies</span><span data-lang="el">3. 1 vs. 25 Στρατηγικές</span>
+      </button>
+      <button class="nav-tab" data-view="code" onclick="switchView('code')">
+        <span data-lang="en">4. Free Code Export</span><span data-lang="el">4. Δωρεάν Κώδικας</span>
+      </button>
+    </div>
+    <div class="nav-controls">
+      <button class="icon-btn" id="theme-btn" title="Toggle theme" onclick="toggleTheme()">☀️</button>
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" id="btn-el" onclick="setLang('el')">ΕΛ</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="pill">
+          <span class="pill-dot"></span>
+          <span data-lang="en">100% Open-Source • MIT License • Zero Paid Bundles</span>
+          <span data-lang="el">100% Ανοιχτός Κώδικας • Άδεια MIT • Χωρίς Συνδρομές</span>
+        </div>
+        <h1>
+          <span data-lang="en">Why Manual Day Trading Fails — <span class="grad-text">Open-Source ORB Lab</span></span>
+          <span data-lang="el">Γιατί το Manual Day Trading Αποτυγχάνει — <span class="grad-text">Open-Source ORB Lab</span></span>
+        </h1>
+        <p class="hero-sub">
+          <span data-lang="en">Test rule-based <strong>Opening Range Breakout (ORB)</strong> execution with fixed <strong>1R risk</strong>, daily kill-switches, 1,000-path <strong>Prop Firm Monte Carlo</strong>, and <strong>multi-strategy diversification</strong> — then export clean Pine Script v5, Python &amp; NinjaScript code for free.</span>
+          <span data-lang="el">Δοκίμασε κανόνες <strong>Opening Range Breakout (ORB)</strong> με σταθερό <strong>1R ρίσκο</strong>, ημερήσιο kill-switch, <strong>Monte Carlo 1.000 διαδρομών για Prop Firms</strong> και <strong>διαφοροποίηση πολλαπλών στρατηγικών</strong> — και πάρε δωρεάν κώδικα Pine Script v5, Python &amp; NinjaScript.</span>
+        </p>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="switchView('prop')">🎲 <span data-lang="en">Run 1,000-Path Prop Test</span><span data-lang="el">Τρέξε Prop Firm Monte Carlo</span></button>
+          <button class="btn btn-ghost" onclick="switchView('code')">💻 <span data-lang="en">Export Pine v5 / Python</span><span data-lang="el">Εξαγωγή Pine v5 / Python</span></button>
+          <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://github.com/karidasd/DarkAIs-ORB-Lab">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="orb-hero.jpg" alt="Opening Range Breakout and Monte Carlo probability fan" loading="eager"/>
+        <div class="hero-visual-overlay">
+          <div style="font-size:0.74rem;color:#6ee7b7;font-weight:800;letter-spacing:1px;text-transform:uppercase;">Rule-Based Execution • Zero Emotions</div>
+          <div style="font-size:1rem;color:#fff;font-weight:800;margin-top:3px;">Fixed 1R Risk • Realistic Losing Months • Walk-Forward Ready</div>
+          <div class="hero-pills">
+            <span class="chip">Gold (XAUUSD)</span>
+            <span class="chip">Nasdaq (MNQ)</span>
+            <span class="chip">S&amp;P 500 (MES)</span>
+            <span class="chip">Pine v5 • Python • C#</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== TAB 1: ORB SIMULATOR ==================== -->
+<main id="view-orb" class="view active">
+  <div class="wrap">
+    <div class="callout">
+      <span>⚠️</span>
+      <div>
+        <strong><span data-lang="en">Educational Simulation — Not a Profit Guarantee:</span><span data-lang="el">Εκπαιδευτική Προσομοίωση — Όχι Εγγύηση Κέρδους:</span></strong>
+        <span data-lang="en">This interactive browser lab models realistic ORB trade distributions (including losing months &amp; slippage) so you can see how risk sizing, R:R, and daily kill-switches behave. Run <code>python/orb_backtester.py</code> on real market data before ever testing on demo.</span>
+        <span data-lang="el">Το διαδραστικό lab προσομοιώνει ρεαλιστικές κατανομές ORB trades (με ζημιογόνους μήνες &amp; slippage) για να δεις πώς επιδρούν το 1R ρίσκο, το R:R και το kill-switch. Τρέξε το <code>python/orb_backtester.py</code> σε πραγματικά δεδομένα πριν από οποιαδήποτε δοκιμή σε demo.</span>
+      </div>
+    </div>
+
+    <div class="sim-layout">
+      <div class="card">
+        <h3 style="margin:0 0 14px;"><span data-lang="en">ORB Bot Parameters</span><span data-lang="el">Παράμετροι ORB Bot</span></h3>
+        <div class="ctrl">
+          <label><span>Market</span></label>
+          <select class="select" id="orb-market" onchange="runORB()">
+            <option value="XAUUSD">Gold Futures / XAUUSD</option>
+            <option value="MNQ">Micro Nasdaq (MNQ / QQQ)</option>
+            <option value="MES">Micro S&amp;P 500 (MES / SPY)</option>
+          </select>
+        </div>
+        <div class="ctrl">
+          <label><span>Session</span></label>
+          <select class="select" id="orb-session" onchange="runORB()">
+            <option value="NY">New York Open (09:30–10:00 ET)</option>
+            <option value="ASIA">Asia Open (20:00–20:30 ET)</option>
+            <option value="LONDON">London Open (03:00–03:30 ET)</option>
+          </select>
+        </div>
+        <div class="ctrl">
+          <label><span>Fixed Risk per Trade (1R)</span><strong id="lbl-risk">0.75%</strong></label>
+          <input type="range" id="orb-risk" min="0.25" max="2.0" step="0.05" value="0.75" oninput="runORB()"/>
+        </div>
+        <div class="ctrl">
+          <label><span>Reward-to-Risk Target</span><strong id="lbl-rr">1.5R</strong></label>
+          <input type="range" id="orb-rr" min="1.0" max="3.0" step="0.1" value="1.5" oninput="runORB()"/>
+        </div>
+        <div class="ctrl">
+          <label><span>Assumed Win Rate</span><strong id="lbl-wr">45%</strong></label>
+          <input type="range" id="orb-wr" min="30" max="62" step="1" value="45" oninput="runORB()"/>
+        </div>
+        <div class="ctrl">
+          <label><span>Daily Kill-Switch (Max Loss)</span><strong id="lbl-ks">2.0R</strong></label>
+          <input type="range" id="orb-ks" min="1.0" max="4.0" step="0.5" value="2.0" oninput="runORB()"/>
+        </div>
+        <div class="ctrl">
+          <label><span>Friction / Slippage (per trade)</span><strong id="lbl-fric">0.05R</strong></label>
+          <input type="range" id="orb-fric" min="0.00" max="0.15" step="0.01" value="0.05" oninput="runORB()"/>
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="reseedORB()">🔄 <span data-lang="en">New 1-Year Path</span><span data-lang="el">Νέα Διαδρομή 1 Έτους</span></button>
+      </div>
+
+      <div>
+        <div class="grid-4" id="orb-kpis"></div>
+        <div class="card" style="margin-top:14px;">
+          <h3 style="margin:0 0 10px;"><span data-lang="en">1-Year Equity Curve ($100,000 Start — Fixed 1R)</span><span data-lang="el">Καμπύλη Κεφαλαίου 1 Έτους ($100.000 — Σταθερό 1R)</span></h3>
+          <div class="chart-box"><canvas id="orb-chart"></canvas></div>
+        </div>
+        <div class="card" style="margin-top:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <h3 style="margin:0;"><span data-lang="en">Monthly Returns Heatmap (Losing Months Are Normal!)</span><span data-lang="el">Μηνιαίες Αποδόσεις (Οι Ζημιογόνοι Μήνες Είναι Φυσιολογικοί!)</span></h3>
+            <span style="font-size:0.76rem;color:var(--muted);" id="orb-loss-months"></span>
+          </div>
+          <div class="month-grid" id="orb-months"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ==================== TAB 2: PROP FIRM MONTE CARLO ==================== -->
+<main id="view-prop" class="view">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker"><span data-lang="en">1,000-Path Stress Test</span><span data-lang="el">Έλεγχος Αντοχής 1.000 Διαδρομών</span></div>
+        <h2 class="sec-title"><span data-lang="en">Prop Firm Challenge Survival Simulator</span><span data-lang="el">Προσομοιωτής Επιβίωσης Prop Firm (FTMO / Apex)</span></h2>
+      </div>
+    </div>
+    <div class="sim-layout">
+      <div class="card">
+        <div class="ctrl">
+          <label><span>Prop Firm Preset</span></label>
+          <select class="select" id="prop-preset" onchange="applyPropPreset()">
+            <option value="ftmo">FTMO Phase 1 (10% Target / 5% Daily / 10% Max DD)</option>
+            <option value="apex">Apex / Futures (6% Target / 3% Daily / 6% Trailing)</option>
+            <option value="funded">Funded Cash Strict (8% Target / 4% Daily / 8% Max DD)</option>
+          </select>
+        </div>
+        <div class="ctrl">
+          <label><span>Profit Target</span><strong id="lbl-pt">10%</strong></label>
+          <input type="range" id="prop-target" min="4" max="15" step="1" value="10" oninput="runPropMC()"/>
+        </div>
+        <div class="ctrl">
+          <label><span>Max Total Drawdown</span><strong id="lbl-mdd">10%</strong></label>
+          <input type="range" id="prop-mdd" min="4" max="12" step="1" value="10" oninput="runPropMC()"/>
+        </div>
+        <div class="ctrl">
+          <label><span>Risk per Trade (1R)</span><strong id="lbl-prisk">0.75%</strong></label>
+          <input type="range" id="prop-risk" min="0.25" max="2.5" step="0.05" value="0.75" oninput="runPropMC()"/>
+        </div>
+        <div class="ctrl">
+          <label><span>Strategy Expectancy (from Tab 1)</span><strong id="lbl-pexp">—</strong></label>
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="runPropMC()">🎲 <span data-lang="en">Re-run 1,000 Simulations</span><span data-lang="el">Επανεκτέλεση 1.000 Διαδρομών</span></button>
+      </div>
+      <div>
+        <div class="grid-4" id="prop-kpis"></div>
+        <div class="card" style="margin-top:14px;">
+          <h3 style="margin:0 0 10px;"><span data-lang="en">Sample Monte Carlo Equity Paths (30 of 1,000 Paths)</span><span data-lang="el">Δείγμα Διαδρομών Monte Carlo (30 από 1.000)</span></h3>
+          <div class="chart-box"><canvas id="prop-chart"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ==================== TAB 3: 1 VS 25 STRATEGIES ==================== -->
+<main id="view-mixer" class="view">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker"><span data-lang="en">Why Bots Beat Single-Screen Trading</span><span data-lang="el">Γιατί τα Bots Κερδίζουν σε Διαφοροποίηση</span></div>
+        <h2 class="sec-title"><span data-lang="en">1 Single Strategy vs. Diversified Multi-Strategy Portfolio</span><span data-lang="el">1 Μεμονωμένη Στρατηγική vs. Χαρτοφυλάκιο Πολλών Στρατηγικών</span></h2>
+      </div>
+    </div>
+    <div class="sim-layout">
+      <div class="card">
+        <div class="ctrl">
+          <label><span>Number of Uncorrelated Bots</span><strong id="lbl-nbots">15</strong></label>
+          <input type="range" id="mix-n" min="2" max="25" step="1" value="15" oninput="runMixer()"/>
+        </div>
+        <div class="ctrl">
+          <label><span>Avg Pairwise Correlation</span><strong id="lbl-corr">0.12</strong></label>
+          <input type="range" id="mix-corr" min="0.00" max="0.65" step="0.02" value="0.12" oninput="runMixer()"/>
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;margin-bottom:14px;" onclick="reseedMixer()">🔄 <span data-lang="en">New Market Year</span><span data-lang="el">Νέα Χρονιά Αγοράς</span></button>
+        <div id="mix-compare"></div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 10px;"><span data-lang="en">Single Gold ORB vs. Multi-Strategy Portfolio (1 Year)</span><span data-lang="el">1 Gold ORB vs. Πολυ-Στρατηγικό Χαρτοφυλάκιο (1 Έτος)</span></h3>
+        <div class="chart-box" style="height:340px;"><canvas id="mix-chart"></canvas></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ==================== TAB 4: FREE CODE EXPORT ==================== -->
+<main id="view-code" class="view">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker"><span data-lang="en">Zero Paid Bundles — Copy &amp; Customize</span><span data-lang="el">Μηδέν Συνδρομές — Αντέγραψε &amp; Προσάρμοσε</span></div>
+        <h2 class="sec-title"><span data-lang="en">Live Code Generator (Synced With Your ORB Parameters)</span><span data-lang="el">Γεννήτρια Κώδικα (Συγχρονισμένη με τις Παράμετρους σου)</span></h2>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary btn-sm" onclick="copyCode()">📋 Copy Code</button>
+        <button class="btn btn-ghost btn-sm" onclick="downloadCode()">⬇ Download File</button>
+      </div>
+    </div>
+    <div class="code-tabs">
+      <button class="code-tab active" onclick="selectCode('pine', this)">TradingView Pine Script v5</button>
+      <button class="code-tab" onclick="selectCode('python', this)">Python Leak-Free Backtester</button>
+      <button class="code-tab" onclick="selectCode('ninja', this)">NinjaTrader 8 (C# NinjaScript)</button>
+    </div>
+    <pre class="code-block" id="code-view"></pre>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div>© 2026 <strong style="color:var(--ink);">Dimitris Karydas (DarkAIs)</strong> — DarkAIs-ORB-Lab · <em>Educational &amp; research purposes only — not investment advice.</em></div>
+    <div>
+      <a href="https://karidasd.github.io/" target="_blank" rel="noopener">Portfolio</a> ·
+      <a href="https://karidasd.github.io/DarkAIs-Sense/" target="_blank" rel="noopener">DarkAIs-Sense</a> ·
+      <a href="https://karidasd.github.io/algo-trading-in-practice-book/" target="_blank" rel="noopener">Algo Trading Book</a> ·
+      <a href="https://github.com/karidasd/DarkAIs-ORB-Lab" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

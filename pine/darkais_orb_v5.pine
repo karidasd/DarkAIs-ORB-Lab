@@ -1,0 +1,93 @@
+//@version=5
+// =============================================================================
+// DarkAIs-ORB-Lab — Non-Repainting Opening Range Breakout (ORB) Strategy v5
+// Author: Dimitris Karydas (DarkAIs) | License: MIT
+// Disclaimer: Educational & research purposes only — not investment advice.
+// =============================================================================
+strategy(
+    "DarkAIs ORB Bot (Non-Repainting v5)",
+    shorttitle = "DarkAIs ORB",
+    overlay = true,
+    initial_capital = 100000,
+    commission_type = strategy.commission.percent,
+    commission_value = 0.02,
+    slippage = 1,
+    calc_on_every_tick = false,
+    process_orders_on_close = false
+)
+
+// --- Inputs ---
+sessionChoice = input.string("New York (09:30-10:00 ET)", "Opening Range Session", options = ["Asia (20:00-20:30 ET)", "London (03:00-03:30 ET)", "New York (09:30-10:00 ET)"])
+riskPct       = input.float(0.75, "Fixed Risk per Trade (%)", minval = 0.1, maxval = 5.0, step = 0.05)
+rrTarget      = input.float(1.5,  "Reward-to-Risk Ratio (R)", minval = 0.5, maxval = 5.0, step = 0.1)
+maxDailyLossR = input.float(2.0,  "Daily Kill-Switch (Max Loss in R)", minval = 0.5, maxval = 10.0, step = 0.5)
+maxTradesDay  = input.int(1,      "Max Trades per Session", minval = 1, maxval = 5)
+useTrendFilt  = input.bool(true,  "EMA 200 Trend Filter")
+emaLen        = input.int(200,    "Trend EMA Length", minval = 20, maxval = 500)
+showBox       = input.bool(true,  "Plot Opening Range Box")
+
+// --- Session Definitions (Exchange TZ: America/New_York) ---
+orSess = sessionChoice == "Asia (20:00-20:30 ET)" ? "2000-2030" : sessionChoice == "London (03:00-03:30 ET)" ? "0300-0330" : "0930-1000"
+trSess = sessionChoice == "Asia (20:00-20:30 ET)" ? "2030-0100" : sessionChoice == "London (03:00-03:30 ET)" ? "0330-0830" : "1000-1545"
+
+inOR      = not na(time(timeframe.period, orSess + ":12345", "America/New_York"))
+inTrade   = not na(time(timeframe.period, trSess + ":12345", "America/New_York"))
+newORBar  = inOR and not inOR[1]
+newDay    = ta.change(time("D")) != 0
+
+// --- Track Opening Range High / Low ---
+var float orHigh     = na
+var float orLow      = na
+var int   dayTrades  = 0
+var float dayStartEq = strategy.equity
+
+if newDay
+    dayTrades  := 0
+    dayStartEq := strategy.equity
+
+if newORBar
+    orHigh := high
+    orLow  := low
+else if inOR
+    orHigh := math.max(orHigh, high)
+    orLow  := math.min(orLow, low)
+
+// --- Daily Kill-Switch (Prop Firm Protection) ---
+riskCash      = strategy.equity * (riskPct / 100.0)
+dailyLossCash = dayStartEq - strategy.equity
+killSwitchHit = dailyLossCash >= (riskCash * maxDailyLossR)
+
+// --- Confirmed Close Breakout (Zero Look-Ahead / Non-Repainting) ---
+ema200    = ta.ema(close, emaLen)
+orReady   = not inOR and inTrade and not na(orHigh) and not na(orLow) and (orHigh > orLow)
+longCond  = orReady and barstate.isconfirmed and close > orHigh and close[1] <= orHigh and (not useTrendFilt or close > ema200)
+shortCond = orReady and barstate.isconfirmed and close < orLow  and close[1] >= orLow  and (not useTrendFilt or close < ema200)
+
+canTrade = strategy.position_size == 0 and dayTrades < maxTradesDay and not killSwitchHit
+
+// --- Fixed 1R Position Sizing ---
+if canTrade and longCond
+    stopDist = math.max(close - orLow, syminfo.mintick * 5)
+    qty      = math.max(1, math.floor(riskCash / (stopDist * syminfo.pointvalue)))
+    tpPrice  = close + stopDist * rrTarget
+    strategy.entry("ORB_Long", strategy.long, qty = qty)
+    strategy.exit("ORB_Long_Exit", "ORB_Long", stop = orLow, limit = tpPrice)
+    dayTrades += 1
+
+if canTrade and shortCond
+    stopDist = math.max(orHigh - close, syminfo.mintick * 5)
+    qty      = math.max(1, math.floor(riskCash / (stopDist * syminfo.pointvalue)))
+    tpPrice  = close - stopDist * rrTarget
+    strategy.entry("ORB_Short", strategy.short, qty = qty)
+    strategy.exit("ORB_Short_Exit", "ORB_Short", stop = orHigh, limit = tpPrice)
+    dayTrades += 1
+
+// --- Flatten Before Session Close ---
+if not inTrade and strategy.position_size != 0
+    strategy.close_all(comment = "Session EOD Flatten")
+
+// --- Visuals ---
+plot(showBox and not na(orHigh) ? orHigh : na, "OR High", color = color.new(#10b981, 20), style = plot.style_linebr, linewidth = 2)
+plot(showBox and not na(orLow)  ? orLow  : na, "OR Low",  color = color.new(#ef4444, 20), style = plot.style_linebr, linewidth = 2)
+plot(useTrendFilt ? ema200 : na, "EMA 200", color = color.new(#6366f1, 35), linewidth = 1)
+bgcolor(inOR ? color.new(#3b82f6, 88) : na, title = "Opening Range Window")
