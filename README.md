@@ -15,7 +15,7 @@
 
 [![Watch Full HD Bot Video with AI Voiceover](docs/demo-preview.gif)](https://karidasd.github.io/DarkAIs-ORB-Lab/video.html)
 
-▶ **[Watch Full HD Video with Sound](https://karidasd.github.io/DarkAIs-ORB-Lab/video.html)** · ⬇ **[Download YouTube-Ready MP4](https://karidasd.github.io/DarkAIs-ORB-Lab/demo.mp4)** *(Generated 100% automatically via `video/generate_video.py` — Playwright + `edge-tts` + FFmpeg)*
+▶ **[Watch Full HD Video with Sound](https://karidasd.github.io/DarkAIs-ORB-Lab/video.html)** *(Generated 100% automatically via `video/generate_video.py` — Playwright + `edge-tts` + FFmpeg)*
 
 ---
 
