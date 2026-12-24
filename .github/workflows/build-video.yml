@@ -1,0 +1,54 @@
+name: Build Automated Bot Video
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "video/**"
+      - ".github/workflows/build-video.yml"
+  workflow_dispatch:
+    inputs:
+      lang:
+        description: "Voiceover language (en or el)"
+        required: false
+        default: "en"
+
+permissions:
+  contents: write
+
+jobs:
+  build-video:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install FFmpeg, edge-tts & Playwright
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+          pip install edge-tts playwright
+          playwright install chromium
+
+      - name: Generate 100% automated bot demo video
+        run: |
+          LANG_ARG="${{ github.event.inputs.lang || 'en' }}"
+          python video/generate_video.py --lang "$LANG_ARG"
+
+      - name: Upload YouTube-ready MP4 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: darkais-orb-bot-video
+          path: docs/demo.mp4
+
+      - name: Commit demo video & README preview GIF
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/demo.mp4 docs/demo-preview.gif
+          git diff --cached --quiet || git commit -m "chore(video): update automated bot demo video & README preview"
+          git push
