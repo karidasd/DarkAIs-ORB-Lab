@@ -13,10 +13,10 @@
 
 ## Core Thesis: Manual Day Trading Is Dead — Systematic Trading Lives & Reigns
 
-- **Emotions break rules:** FOMO, greed, moving stops, and revenge trading destroy manual accounts.
-- **Time & 9-to-5 conflict:** Humans cannot focus on Asia, London, and New York market opens while working or sleeping.
-- **Diversification edge:** One person watches 1 strategy; bots run 10–25+ uncorrelated strategies simultaneously, slashing drawdowns during choppy months.
-- **Reality check:** Losing months are completely normal (anyone claiming zero losing months is lying). With AI, writing code is easy — **10-year robustness across market regimes without overfitting** is the real challenge.
+- **Emotions kill accounts:** Stop blaming the market — your own psychology is blowing your account. FOMO, greed, moving stop-losses, and revenge trading after a `-1R` hit annihilate every manual plan you touch.
+- **The 9-to-5 trap:** You cannot beat institutional execution while sneaking glances at charts at work or sleeping through Asia, London, and New York opens. Humans tire and flinch — bots execute **24/5**.
+- **1 chart vs. an army of 25 bots:** One person glued to one screen is prey for every choppy regime. An army of **10–25+ uncorrelated bots** strikes across markets, sessions, and timeframes simultaneously — crushing drawdowns when a single strategy bleeds.
+- **Zero-BS reality check:** Losing months are inevitable — anyone flexing *"zero red months"* is lying to sell you a course. AI made writing code trivial; the real war is surviving **10 years of brutal market regime shifts** without overfitting.
 
 ---
 
