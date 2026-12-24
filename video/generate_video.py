@@ -27,26 +27,26 @@ DOCS = ROOT / "docs"
 SITE_URL = "https://karidasd.github.io/DarkAIs-ORB-Lab/"
 
 VOICES = {
-    "en": "en-US-AndrewMultilingualNeural",
-    "el": "el-GR-NestorasNeural",
+    "en": ["en-US-AndrewMultilingualNeural", "en-US-GuyNeural", "en-US-AriaNeural"],
+    "el": ["el-GR-NestorasNeural", "el-GR-AthinaNeural"],
 }
 
 SCENES = {
     "en": [
         ("hero", "Manual day trading is dead. Systematic trading lives and reigns. Staring at charts for hours clicking buy and sell by hand is over."),
         ("thesis", "Three reasons manual traders blow up: emotions break rules, nine-to-five jobs clash with market opens, and one human can only watch one chart."),
-        ("orb", "Meet DarkAIs ORB Lab — 100% open-source. Test Opening Range Breakouts on Gold and Nasdaq with strict one-R risk, kill-switches, and realistic losing months."),
+        ("orb", "Meet DarkAIs ORB Lab, 100 percent open-source. Test Opening Range Breakouts on Gold and Nasdaq with strict one-R risk, kill-switches, and realistic losing months."),
         ("prop", "Run one thousand Monte Carlo paths against FTMO and Apex drawdown rules before risking a single dollar."),
         ("mixer", "Compare one Gold strategy against an army of twenty-five uncorrelated bots slashing drawdowns in choppy markets."),
-        ("code", "Export non-repainting Pine Script v5, Python, and NinjaScript code for free — zero paid bundles. Educational research only. Link in the description."),
+        ("code", "Export non-repainting Pine Script v5, Python, and NinjaScript code for free, with zero paid bundles. Educational research only. Link in the description."),
     ],
     "el": [
         ("hero", "Το χειροκίνητο day trading πέθανε. Το αλγοριθμικό trading ζει και βασιλεύει. Οι ώρες μπροστά στην οθόνη πατώντας κλικ με το χέρι τελείωσαν."),
         ("thesis", "Τρεις λόγοι που καίγονται οι λογαριασμοί: τα συναισθήματα σπάνε τους κανόνες, το ωράριο συγκρούεται με τα ανοίγματα, και ένας άνθρωπος βλέπει μόνο μία οθόνη."),
-        ("orb", "Αυτό είναι το DarkAIs ORB Lab — εκατό τοις εκατό ανοιχτός κώδικας. Δοκίμασε Opening Range Breakouts σε Χρυσό και Nasdaq με αυστηρό ένα R ρίσκο και ρεαλιστικούς κόκκινους μήνες."),
+        ("orb", "Αυτό είναι το DarkAIs ORB Lab, εκατό τοις εκατό ανοιχτός κώδικας. Δοκίμασε Opening Range Breakouts σε Χρυσό και Nasdaq με αυστηρό ένα R ρίσκο και ρεαλιστικούς κόκκινους μήνες."),
         ("prop", "Τρέξε χίλιες διαδρομές Monte Carlo για Prop Firms πριν ρισκάρεις ούτε ένα ευρώ."),
         ("mixer", "Δες πώς ένας στρατός είκοσι πέντε ασυσχέτιστων bots τσακίζει το drawdown σε δύσκολες αγορές."),
-        ("code", "Πάρε δωρεάν κώδικα Pine Script, Python και NinjaScript — χωρίς πακέτα και συνδρομές. Μόνο για εκπαιδευτική έρευνα. Ο σύνδεσμος στην περιγραφή."),
+        ("code", "Πάρε δωρεάν κώδικα Pine Script, Python και NinjaScript, χωρίς πακέτα και συνδρομές. Μόνο για εκπαιδευτική έρευνα. Ο σύνδεσμος στην περιγραφή."),
     ],
 }
 
@@ -73,16 +73,36 @@ def fmt_srt_time(sec: float) -> str:
     return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
 
 
+async def synth_one(text: str, mp3: Path, lang: str) -> str:
+    voices = VOICES[lang]
+    for attempt in range(4):
+        voice = voices[attempt % len(voices)]
+        try:
+            comm = edge_tts.Communicate(text, voice=voice, rate="+4%")
+            await comm.save(str(mp3))
+            if mp3.exists() and mp3.stat().st_size > 1000:
+                return f"edge-tts:{voice}"
+        except Exception as exc:
+            wait = 2 * (attempt + 1)
+            print(f"edge-tts attempt {attempt + 1} ({voice}) failed: {exc} -> retrying in {wait}s")
+            await asyncio.sleep(wait)
+
+    # Guaranteed fallback via gTTS if Microsoft throttles the runner IP
+    from gtts import gTTS
+
+    gTTS(text=text, lang=lang, slow=False).save(str(mp3))
+    return "gTTS"
+
+
 async def synth_scenes(lang: str, work: Path) -> list[dict]:
-    voice = VOICES[lang]
     results = []
     for idx, (key, text) in enumerate(SCENES[lang], start=1):
         mp3 = work / f"scene_{idx:02d}_{key}.mp3"
-        comm = edge_tts.Communicate(text, voice=voice, rate="+4%")
-        await comm.save(str(mp3))
+        src = await synth_one(text, mp3, lang)
         dur = probe_duration(mp3)
         results.append({"key": key, "text": text, "audio": mp3, "duration": dur})
-        print(f"Synthesized {key}: {dur:.2f}s")
+        print(f"Synthesized {key}: {dur:.2f}s ({src})")
+        await asyncio.sleep(1.0)
     return results
 
 
@@ -181,7 +201,7 @@ def build_audio_and_srt(scenes: list[dict], work: Path) -> tuple[Path, Path]:
     srt_path.write_text("\n".join(srt_lines), encoding="utf-8")
 
     narration = work / "narration.mp3"
-    run_cmd(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_list), "-c", "copy", str(narration)])
+    run_cmd(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_list), "-c:a", "libmp3lame", "-ar", "24000", "-ac", "1", "-b:a", "128k", str(narration)])
     return narration, srt_path
 
 
