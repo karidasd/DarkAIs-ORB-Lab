@@ -86,6 +86,7 @@ function runORB() {
   const labels = ['Start'];
   const monthlyRets = [];
   const dailyRets = [];
+  const tradeLog = [];
 
   for (let m = 0; m < 12; m++) {
     const mStart = eq;
@@ -100,6 +101,7 @@ function runORB() {
       }
       trades++;
       const isWin = rng() < effWR;
+      const dir = rng() < 0.52 ? 'LONG' : 'SHORT';
       let r = isWin ? p.rr - p.fric : -1.0 - p.fric;
       r = Math.max(-p.ks, r);
       sumR += r;
@@ -112,6 +114,7 @@ function runORB() {
       maxDD = Math.min(maxDD, (eq / peak - 1.0) * 100.0);
       eqCurve.push(Math.round(eq));
       labels.push(`${months[m]} ${d}`);
+      tradeLog.push({ id: trades, day: `${months[m]} ${d}`, dir, exit: isWin ? 'TP' : 'SL', r, pnl, eq });
     }
     monthlyRets.push({ name: months[m], pct: ((eq / mStart) - 1.0) * 100.0 });
   }
@@ -139,6 +142,21 @@ function runORB() {
       : `rgba(239, 68, 68, ${(0.25 + Math.min(0.65, Math.abs(m.pct) / 12)).toFixed(2)})`;
     return `<div class="m-cell" style="background:${bg};"><small>${m.name}</small><strong>${m.pct >= 0 ? '+' : ''}${m.pct.toFixed(1)}%</strong></div>`;
   }).join('');
+
+  const logEl = document.getElementById('orb-log');
+  if (logEl) {
+    logEl.innerHTML = tradeLog.slice(-12).reverse().map((t) => `
+      <tr>
+        <td>#${t.id}</td>
+        <td>${t.day}</td>
+        <td><strong class="${t.dir === 'LONG' ? 'up' : 'dn'}">${t.dir}</strong></td>
+        <td>${t.exit}</td>
+        <td><span class="badge-r ${t.r >= 0 ? 'badge-win' : 'badge-loss'}">${t.r >= 0 ? '+' : ''}${t.r.toFixed(2)}R</span></td>
+        <td class="${t.pnl >= 0 ? 'up' : 'dn'}">${t.pnl >= 0 ? '+' : ''}$${Math.round(t.pnl).toLocaleString()}</td>
+        <td>$${Math.round(t.eq).toLocaleString()}</td>
+      </tr>
+    `).join('');
+  }
 
   if (orbChart) orbChart.destroy();
   const ctx = document.getElementById('orb-chart').getContext('2d');

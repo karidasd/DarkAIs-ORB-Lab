@@ -11,6 +11,15 @@
 
 ---
 
+## Core Thesis: Manual Day Trading Is Dead — Systematic Trading Lives & Reigns
+
+- **Emotions break rules:** FOMO, greed, moving stops, and revenge trading destroy manual accounts.
+- **Time & 9-to-5 conflict:** Humans cannot focus on Asia, London, and New York market opens while working or sleeping.
+- **Diversification edge:** One person watches 1 strategy; bots run 10–25+ uncorrelated strategies simultaneously, slashing drawdowns during choppy months.
+- **Reality check:** Losing months are completely normal (anyone claiming zero losing months is lying). With AI, writing code is easy — **10-year robustness across market regimes without overfitting** is the real challenge.
+
+---
+
 ## What Is Included (Zero Paid Bundles)
 
 1. **Interactive Web Simulator (`docs/` — GitHub Pages, €0/month):**

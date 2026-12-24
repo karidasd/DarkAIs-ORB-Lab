@@ -143,14 +143,51 @@ body.light .pill { color: var(--emerald-dark); background: rgba(16, 185, 129, 0.
 
 .hero-visual {
   position: relative; border-radius: 20px; overflow: hidden;
-  border: 1px solid var(--border-strong); box-shadow: var(--shadow); background: #050814;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(16, 185, 129, 0.16);
+  background: #03050c;
 }
-.hero-visual img { display: block; width: 100%; height: 290px; object-fit: cover; }
+.hero-visual img { display: block; width: 100%; height: 325px; object-fit: cover; filter: contrast(1.08) saturate(1.14); }
 .hero-visual-overlay {
   position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(5, 8, 20, 0.08) 0%, rgba(5, 8, 20, 0.92) 100%);
+  background: linear-gradient(180deg, rgba(3, 5, 12, 0.05) 0%, rgba(3, 5, 12, 0.5) 58%, rgba(3, 5, 12, 0.94) 100%);
   display: flex; flex-direction: column; justify-content: flex-end; padding: 18px 20px;
 }
+
+/* Manifesto & Reality Cards */
+.thesis-banner {
+  border-left: 4px solid var(--neg);
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.12), rgba(14, 23, 44, 0.85));
+  margin-bottom: 18px;
+}
+body.light .thesis-banner { background: linear-gradient(135deg, rgba(239, 68, 68, 0.08), #ffffff); }
+.fail-card { border-top: 3px solid var(--neg); }
+.fail-card .f-num {
+  display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px;
+  border-radius: 8px; background: var(--neg-bg); color: var(--neg); font-weight: 800; font-size: 0.8rem; margin-bottom: 8px;
+}
+.fail-card h3 { margin: 0 0 6px; font-size: 1rem; }
+.fail-card p { margin: 0; font-size: 0.84rem; color: var(--muted); }
+.reality-card { border-top: 3px solid var(--emerald); }
+.reality-card.gold-top { border-top-color: var(--gold); }
+.reality-card h3 { margin: 4px 0 8px; font-size: 1.02rem; }
+.reality-card p { margin: 0 0 8px; font-size: 0.84rem; color: var(--muted); }
+.guard-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 12px; }
+.guard-item {
+  background: rgba(15, 23, 42, 0.55); border: 1px solid var(--border); border-radius: 10px;
+  padding: 10px 12px; font-size: 0.8rem;
+}
+body.light .guard-item { background: #f8fafc; }
+.guard-item strong { display: block; color: var(--emerald); margin-bottom: 2px; }
+
+/* Trade Log Table */
+.log-wrap { overflow-x: auto; margin-top: 10px; max-height: 260px; overflow-y: auto; border-radius: 10px; border: 1px solid var(--border); }
+.log-tbl { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+.log-tbl th, .log-tbl td { padding: 8px 11px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.log-tbl th { position: sticky; top: 0; background: var(--bg-elev); color: var(--muted); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.5px; }
+.badge-r { padding: 2px 8px; border-radius: 999px; font-weight: 800; font-size: 0.74rem; }
+.badge-win { background: var(--pos-bg); color: var(--emerald); }
+.badge-loss { background: var(--neg-bg); color: var(--neg); }
 .hero-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .chip {
   font-size: 0.7rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;

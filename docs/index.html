@@ -55,18 +55,18 @@
   <section class="hero">
     <div class="hero-grid">
       <div>
-        <div class="pill">
-          <span class="pill-dot"></span>
-          <span data-lang="en">100% Open-Source • MIT License • Zero Paid Bundles</span>
-          <span data-lang="el">100% Ανοιχτός Κώδικας • Άδεια MIT • Χωρίς Συνδρομές</span>
+        <div class="pill" style="border-color:rgba(239,68,68,0.48);background:rgba(239,68,68,0.14);color:#fca5a5;">
+          <span class="pill-dot" style="background:#ef4444;box-shadow:0 0 10px #ef4444;"></span>
+          <span data-lang="en">Manual Day Trading Is Dead • Rule-Based Bots Only • MIT Open-Source</span>
+          <span data-lang="el">Το Manual Day Trading Πέθανε • Μόνο Rule-Based Bots • MIT Open-Source</span>
         </div>
         <h1>
-          <span data-lang="en">Why Manual Day Trading Fails — <span class="grad-text">Open-Source ORB Lab</span></span>
-          <span data-lang="el">Γιατί το Manual Day Trading Αποτυγχάνει — <span class="grad-text">Open-Source ORB Lab</span></span>
+          <span data-lang="en">Manual Day Trading Is Dead.<br/><span class="grad-text">Systematic Trading Lives &amp; Reigns.</span></span>
+          <span data-lang="el">Το Manual Day Trading Πέθανε.<br/><span class="grad-text">Το Trading Ζει &amp; Βασιλεύει με Bots.</span></span>
         </h1>
         <p class="hero-sub">
-          <span data-lang="en">Test rule-based <strong>Opening Range Breakout (ORB)</strong> execution with fixed <strong>1R risk</strong>, daily kill-switches, 1,000-path <strong>Prop Firm Monte Carlo</strong>, and <strong>multi-strategy diversification</strong> — then export clean Pine Script v5, Python &amp; NinjaScript code for free.</span>
-          <span data-lang="el">Δοκίμασε κανόνες <strong>Opening Range Breakout (ORB)</strong> με σταθερό <strong>1R ρίσκο</strong>, ημερήσιο kill-switch, <strong>Monte Carlo 1.000 διαδρομών για Prop Firms</strong> και <strong>διαφοροποίηση πολλαπλών στρατηγικών</strong> — και πάρε δωρεάν κώδικα Pine Script v5, Python &amp; NinjaScript.</span>
+          <span data-lang="en">Not trading — <strong>manual day trading</strong>: sitting at a screen for hours clicking buy and sell by hand. Test strict <strong>1R Opening Range Breakout (ORB)</strong> execution, 1,000-path <strong>Prop Firm Monte Carlo</strong>, and <strong>25-strategy diversification</strong> with 100% free Pine v5, Python &amp; NinjaScript code.</span>
+          <span data-lang="el">Δεν πέθανε το trading, αλλά το <strong>χειροκίνητο day trading</strong> (να κάθεσαι ώρες στην οθόνη πατώντας buy/sell με το χέρι). Δοκίμασε <strong>Opening Range Breakout (ORB)</strong> με αυστηρό <strong>1R ρίσκο</strong>, <strong>Prop Firm Monte Carlo</strong> &amp; <strong>χαρτοφυλάκιο 25 στρατηγικών</strong> με 100% δωρεάν Pine v5, Python &amp; NinjaScript κώδικα.</span>
         </p>
         <div class="btn-row">
           <button class="btn btn-primary" onclick="switchView('prop')">🎲 <span data-lang="en">Run 1,000-Path Prop Test</span><span data-lang="el">Τρέξε Prop Firm Monte Carlo</span></button>
@@ -158,6 +158,77 @@
           </div>
           <div class="month-grid" id="orb-months"></div>
         </div>
+        <div class="card" style="margin-top:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <h3 style="margin:0;"><span data-lang="en">Fixed-1R Execution Log (Latest 12 Trades — Zero Revenge Trading)</span><span data-lang="el">Ιστορικό Εκτέλεσης 1R (Τελευταία 12 Trades — Χωρίς Revenge Trading)</span></h3>
+            <span style="font-size:0.74rem;color:var(--muted);">Strict TP / -1R SL rules</span>
+          </div>
+          <div class="log-wrap">
+            <table class="log-tbl">
+              <thead><tr><th>#</th><th>Day</th><th>Dir</th><th>Exit</th><th>Result (R)</th><th>P&amp;L ($)</th><th>Equity ($)</th></tr></thead>
+              <tbody id="orb-log"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Thesis: Why Manual Day Trading Fails & Reality Check -->
+    <div class="sec-head" style="margin-top:34px;">
+      <div>
+        <div class="sec-kicker" style="color:var(--neg);"><span data-lang="en">The Core Thesis</span><span data-lang="el">Η Βασική Θέση</span></div>
+        <h2 class="sec-title"><span data-lang="en">Why Manual Day Trading Fails Retail Traders (3 Structural Reasons)</span><span data-lang="el">Γιατί Αποτυγχάνει το Χειροκίνητο Day Trading (3 Δομικοί Λόγοι)</span></h2>
+      </div>
+    </div>
+
+    <div class="card thesis-banner">
+      <p style="margin:0;font-size:0.9rem;">
+        <span data-lang="en"><strong>Trading isn't dead — it lives and reigns!</strong> Only <em>manual</em> screen-staring (clicking buy and sell by hand for hours) is obsolete. Systematic, rule-based bots execute the exact same Opening Range Breakout (ORB) plan on Asia, London, and New York sessions without hesitation or revenge trading.</span>
+        <span data-lang="el"><strong>Το trading δεν πέθανε — ζει και βασιλεύει!</strong> Αυτό που πέθανε είναι το <em>χειροκίνητο</em> day trading (να κάθεσαι ώρες στην οθόνη πατώντας buy/sell με το χέρι). Τα rule-based bots εκτελούν το ίδιο πλάνο Opening Range Breakout (ORB) σε Asia, London και New York sessions με απόλυτη πειθαρχία, χωρίς συναισθηματικές παρεμβάσεις.</span>
+      </p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card fail-card">
+        <div class="f-num">01</div>
+        <h3><span data-lang="en">Emotions Break Rules</span><span data-lang="el">Συναισθήματα &amp; Σπάσιμο Κανόνων</span></h3>
+        <p><span data-lang="en">FOMO, greed, widening stop-losses, cutting winners early, and <strong>revenge trading</strong> after a -1R loss destroy otherwise solid edges.</span><span data-lang="el">FOMO, απληστία, μετακίνηση stop-loss/take-profit και <strong>revenge trading</strong> μετά από ένα ζημιογόνο trade καταστρέφουν κάθε πλάνο.</span></p>
+      </div>
+      <div class="card fail-card">
+        <div class="f-num">02</div>
+        <h3><span data-lang="en">Time &amp; 9-to-5 Conflict</span><span data-lang="el">Χρόνος &amp; 9-to-5 Εργασία</span></h3>
+        <p><span data-lang="en">You cannot watch Asia, London, and New York market opens with razor focus while working a full-time job or sleeping across timezones.</span><span data-lang="el">Δεν μπορείς να παρακολουθείς ανοίγματα αγορών (Asia / London / New York open) όταν εργάζεσαι ή κοιμάσαι — τα bots τρέχουν 24/5.</span></p>
+      </div>
+      <div class="card fail-card">
+        <div class="f-num">03</div>
+        <h3><span data-lang="en">Zero Diversification</span><span data-lang="el">Έλλειψη Διαφοροποίησης</span></h3>
+        <p><span data-lang="en">A human can manually trade only 1 strategy at a time. Bots run <strong>10–25+ uncorrelated strategies</strong> simultaneously across markets, sessions, and timeframes.</span><span data-lang="el">Ένας άνθρωπος παρακολουθεί 1 στρατηγική τη φορά, ενώ τα bots τρέχουν <strong>πολλές στρατηγικές ταυτόχρονα</strong> σε διαφορετικές αγορές, sessions και timeframes.</span></p>
+      </div>
+    </div>
+
+    <!-- Real-World Case Studies & 10-Year Robustness -->
+    <div class="grid-2" style="margin-top:16px;">
+      <div class="card reality-card">
+        <div class="sec-kicker"><span data-lang="en">Track Record Reality</span><span data-lang="el">Πραγματικότητα vs. Μύθοι</span></div>
+        <h3><span data-lang="en">1 Gold Breakout Bot vs. 25-Strategy Portfolio</span><span data-lang="el">1 Στρατηγική Χρυσού vs. Χαρτοφυλάκιο 25 Στρατηγικών</span></h3>
+        <p><span data-lang="en">A single Gold breakout account can deliver big trending months — <em>and still suffer red or flat months</em>. <strong>Losing months are completely normal; anyone claiming zero losing months is lying.</strong></span><span data-lang="el">Μία μεμονωμένη στρατηγική breakout στον Χρυσό μπορεί να φέρει μεγάλες αποδόσεις (π.χ. +50%+), αλλά θα έχει σίγουρα αρνητικούς ή break-even μήνες. <strong>Οι ζημιογόνοι μήνες είναι φυσιολογικοί — όποιος λέει το αντίθετο λέει ψέματα.</strong></span></p>
+        <p style="margin-bottom:0;"><span data-lang="en">Running a diversified portfolio of 10–25 uncorrelated strategies cuts drawdown sharply during choppy months and smooths the equity curve.</span><span data-lang="el">Αντίθετα, ένα χαρτοφυλάκιο 25 ασυσχέτιστων στρατηγικών κόβει δραστικά το drawdown στους δύσκολους μήνες και ομαλοποιεί την καμπύλη κεφαλαίου.</span></p>
+      </div>
+      <div class="card reality-card gold-top">
+        <div class="sec-kicker" style="color:var(--gold);"><span data-lang="en">AI &amp; 10-Year Robustness</span><span data-lang="el">AI &amp; Ανθεκτικότητα 10ετίας</span></div>
+        <h3><span data-lang="en">Fixed 1R Discipline &amp; Anti-Overfitting</span><span data-lang="el">Αυστηρό Fixed 1R &amp; Ανθεκτικότητα Χωρίς Overfitting</span></h3>
+        <p><span data-lang="en">Opening Range Breakout (ORB) bots on Asia &amp; NY opens (e.g. Gold, MNQ futures) accept both <strong>+1.1R/+1.5R winners</strong> and <strong>-1R losses</strong> mechanically — with zero revenge trading afterward.</span><span data-lang="el">Τα ORB bots σε Asia &amp; New York open (Gold, MNQ futures κ.λπ.) εκτελούν με αυστηρό <strong>fixed risk (1R)</strong> τόσο τα κερδοφόρα (+1.1R / +1.5R) όσο και τα ζημιογόνα (-1R) trades — χωρίς καμία συναισθηματική αντίδραση.</span></p>
+        <p style="margin-bottom:0;"><span data-lang="en"><strong>The real hard part:</strong> AI now makes writing Pine/Python/C# code easy. The real engineering challenge is <strong>10-year robustness across changing market regimes</strong> without curve-fitting.</span><span data-lang="el"><strong>Το πραγματικά δύσκολο κομμάτι:</strong> Με το AI ο κώδικας γράφεται πλέον εύκολα. Η αληθινή πρόκληση είναι η <strong>ανθεκτικότητα 10ετίας σε διαφορετικά καθεστώτα αγοράς</strong> — χωρίς overfitting.</span></p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <div class="sec-kicker"><span data-lang="en">Institutional Guardrails Built Into Our Free Code</span><span data-lang="el">Δικλίδες Ασφαλείας στον Δωρεάν Κώδικα</span></div>
+      <div class="guard-list">
+        <div class="guard-item"><strong>1. Non-Repainting</strong><span data-lang="en">Confirmed bar close only (<code>barstate.isconfirmed</code> / <code>OnBarClose</code>).</span><span data-lang="el">Είσοδος μόνο σε κλεισμένο κερί (<code>barstate.isconfirmed</code> / <code>OnBarClose</code>).</span></div>
+        <div class="guard-item"><strong>2. Fixed 1R Sizing</strong><span data-lang="en">Position size auto-scales to stop distance so every loss is capped at 1R.</span><span data-lang="el">Αυτόματος υπολογισμός θέσης ώστε κάθε ζημιά να μην ξεπερνά το 1R.</span></div>
+        <div class="guard-item"><strong>3. Daily Kill-Switch</strong><span data-lang="en">Hard daily loss limit halts trading automatically — Prop Firm safe.</span><span data-lang="el">Αυτόματο κλείδωμα ημέρας σε όριο ζημιάς — προστασία Prop Firm.</span></div>
+        <div class="guard-item"><strong>4. Friction Modeled</strong><span data-lang="en">Slippage &amp; commissions deducted on every trade in Python &amp; Pine.</span><span data-lang="el">Υπολογισμός slippage &amp; προμηθειών σε κάθε trade σε Python &amp; Pine.</span></div>
       </div>
     </div>
   </div>
