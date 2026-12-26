@@ -34,16 +34,18 @@ jobs:
           pip install edge-tts gTTS playwright
           playwright install chromium
 
-      - name: Generate 100% automated bot demo video
+      - name: Generate 100% automated bot demo video (16:9 + 9:16 Reels/Shorts)
         run: |
           LANG_ARG="${{ github.event.inputs.lang || 'en' }}"
-          python video/generate_video.py --lang "$LANG_ARG"
+          python video/generate_video.py --lang "$LANG_ARG" --format both
 
-      - name: Upload YouTube-ready MP4 artifact
+      - name: Upload YouTube & Reels/Shorts MP4 artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: darkais-orb-bot-video
-          path: docs/demo.mp4
+          name: darkais-orb-bot-videos
+          path: |
+            docs/demo.mp4
+            docs/short.mp4
 
       - name: Commit demo video & README preview GIF
         run: |

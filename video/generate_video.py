@@ -155,15 +155,15 @@ async def perform_scene(page, key: str, duration: float, lang: str) -> None:
         await asyncio.sleep(max(0.6, duration * 0.3))
 
 
-async def record_browser(scenes: list[dict], work: Path, lang: str) -> Path:
-    vid_dir = work / "video_raw"
+async def record_browser(scenes: list[dict], work: Path, lang: str, width: int = 1280, height: int = 720) -> Path:
+    vid_dir = work / f"video_raw_{width}x{height}"
     vid_dir.mkdir(exist_ok=True)
     async with async_playwright() as p:
         browser = await p.chromium.launch(headless=True)
         context = await browser.new_context(
-            viewport={"width": 1280, "height": 720},
+            viewport={"width": width, "height": height},
             record_video_dir=str(vid_dir),
-            record_video_size={"width": 1280, "height": 720},
+            record_video_size={"width": width, "height": height},
         )
         page = await context.new_page()
         await page.goto(SITE_URL, wait_until="networkidle", timeout=45000)
@@ -208,6 +208,7 @@ def build_audio_and_srt(scenes: list[dict], work: Path) -> tuple[Path, Path]:
 async def main() -> None:
     parser = argparse.ArgumentParser(description="Generate automated DarkAIs-ORB-Lab bot video")
     parser.add_argument("--lang", choices=["en", "el"], default="en")
+    parser.add_argument("--format", choices=["16x9", "9x16", "both"], default="both")
     args = parser.parse_args()
 
     DOCS.mkdir(parents=True, exist_ok=True)
@@ -215,31 +216,41 @@ async def main() -> None:
         work = Path(tmp)
         scenes = await synth_scenes(args.lang, work)
         narration, srt_path = build_audio_and_srt(scenes, work)
-        raw_webm = await record_browser(scenes, work, args.lang)
-
-        out_mp4 = DOCS / "demo.mp4"
-        # Burn crisp bottom subtitles & mux audio
-        sub_style = "FontName=DejaVu Sans,FontSize=17,PrimaryColour=&H00FFFFFF,OutlineColour=&H00080C18,BackColour=&H88050814,BorderStyle=3,Outline=1,Shadow=0,MarginV=24"
         srt_escaped = srt_path.as_posix().replace(":", "\\:")
-        run_cmd([
-            "ffmpeg", "-y",
-            "-i", str(raw_webm),
-            "-i", str(narration),
-            "-vf", f"subtitles='{srt_escaped}':force_style='{sub_style}'",
-            "-c:v", "libx264", "-preset", "medium", "-crf", "24", "-pix_fmt", "yuv420p",
-            "-c:a", "aac", "-b:a", "128k",
-            "-shortest", "-movflags", "+faststart",
-            str(out_mp4),
-        ])
-        print(f"Created {out_mp4} ({out_mp4.stat().st_size / 1_048_576:.2f} MB)")
 
-        # Create lightweight auto-playing GIF preview (first 16s sped up 1.5x, 720px wide, 8fps) for GitHub README
-        out_gif = DOCS / "demo-preview.gif"
-        palette = work / "palette.png"
-        vf_base = "setpts=0.55*PTS,fps=8,scale=720:-1:flags=lanczos"
-        run_cmd(["ffmpeg", "-y", "-t", "28", "-i", str(out_mp4), "-vf", f"{vf_base},palettegen=max_colors=96", str(palette)])
-        run_cmd(["ffmpeg", "-y", "-t", "28", "-i", str(out_mp4), "-i", str(palette), "-lavfi", f"{vf_base}[x];[x][1:v]paletteuse=dither=bayer:bayer_scale=3", str(out_gif)])
-        print(f"Created {out_gif} ({out_gif.stat().st_size / 1_048_576:.2f} MB)")
+        if args.format in ("16x9", "both"):
+            raw_16x9 = await record_browser(scenes, work, args.lang, 1280, 720)
+            out_mp4 = DOCS / "demo.mp4"
+            sub_style = "FontName=DejaVu Sans,FontSize=17,PrimaryColour=&H00FFFFFF,OutlineColour=&H00080C18,BackColour=&H88050814,BorderStyle=3,Outline=1,Shadow=0,MarginV=24"
+            run_cmd([
+                "ffmpeg", "-y", "-i", str(raw_16x9), "-i", str(narration),
+                "-vf", f"subtitles='{srt_escaped}':force_style='{sub_style}'",
+                "-c:v", "libx264", "-preset", "medium", "-crf", "24", "-pix_fmt", "yuv420p",
+                "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart",
+                str(out_mp4),
+            ])
+            print(f"Created {out_mp4} ({out_mp4.stat().st_size / 1_048_576:.2f} MB)")
+
+            out_gif = DOCS / "demo-preview.gif"
+            palette = work / "palette.png"
+            vf_base = "setpts=0.55*PTS,fps=8,scale=720:-1:flags=lanczos"
+            run_cmd(["ffmpeg", "-y", "-t", "28", "-i", str(out_mp4), "-vf", f"{vf_base},palettegen=max_colors=96", str(palette)])
+            run_cmd(["ffmpeg", "-y", "-t", "28", "-i", str(out_mp4), "-i", str(palette), "-lavfi", f"{vf_base}[x];[x][1:v]paletteuse=dither=bayer:bayer_scale=3", str(out_gif)])
+            print(f"Created {out_gif} ({out_gif.stat().st_size / 1_048_576:.2f} MB)")
+
+        if args.format in ("9x16", "both"):
+            # Mobile 430x764 viewport scaled to crisp 1080x1920 for IG Reels & YT Shorts
+            raw_9x16 = await record_browser(scenes, work, args.lang, 430, 764)
+            out_short = DOCS / "short.mp4"
+            sub_vert = "FontName=DejaVu Sans,FontSize=15,PrimaryColour=&H00FFFFFF,OutlineColour=&H00080C18,BackColour=&H99050814,BorderStyle=3,Outline=1,Shadow=0,MarginV=52"
+            run_cmd([
+                "ffmpeg", "-y", "-i", str(raw_9x16), "-i", str(narration),
+                "-vf", f"scale=1080:1920:flags=lanczos,subtitles='{srt_escaped}':force_style='{sub_vert}'",
+                "-c:v", "libx264", "-preset", "medium", "-crf", "24", "-pix_fmt", "yuv420p",
+                "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart",
+                str(out_short),
+            ])
+            print(f"Created {out_short} ({out_short.stat().st_size / 1_048_576:.2f} MB)")
 
 
 if __name__ == "__main__":
